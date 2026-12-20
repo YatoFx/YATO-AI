@@ -754,7 +754,7 @@ return out.join("").replace(/\u0000(\d+)\u0000/g,function(_,i){return preHtml(bl
 function inl(s){return s.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<i>$2</i>").replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/(^|[\s(])(https?:\/\/[^\s<>")\]]+)/g,'$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>')}
 function scroll(){msgs.scrollTop=msgs.scrollHeight}
 var AVHTML=null;
-function AVATAR(){if(AVHTML===null){var l=document.querySelector('link[rel~="icon"]'),u=l&&l.href;AVHTML=u&&u.indexOf("data:image/")===0?'<img src="'+u+'" alt="YATO AI" draggable="false">':LOGO}return AVHTML}
+function AVATAR(){if(AVHTML===null){AVHTML='<img src="favicon.png" alt="YATO AI" draggable="false">'}return AVHTML}
 function addMsg(role,text,extra){var d=document.createElement("div");d.className="m "+(role==="user"?"u":"a");
 var av=role==="user"?"You":AVATAR();d.innerHTML='<div class="av'+(av.indexOf("<img")===0?" pic":"")+'">'+av+'</div><div class="bub"></div>';
 var b=d.lastChild;if(role==="user"){b.textContent=shown(text);if(extra&&extra.length){var tr=document.createElement("div");tr.className="th";extra.forEach(function(u){var im=new Image();im.src=u;tr.appendChild(im)});b.prepend(tr)}}else b.innerHTML=text?md(clean(text).body):"";
